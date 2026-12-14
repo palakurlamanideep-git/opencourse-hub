@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenCourse Hub — free university courses in one place</title>
+<meta name="description" content="Find free online courses from MIT OpenCourseWare, Harvard, Yale and other universities. Search, filter and save courses." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a31f34'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">O</span>
+      <span class="brand-text">OpenCourse <em>Hub</em></span>
+    </a>
+    <nav class="header-links" aria-label="Main">
+      <a href="#courses">Courses</a>
+      <a href="#platforms">Platforms</a>
+      <a href="https://ocw.mit.edu/search/" target="_blank" rel="noopener">MIT OCW search ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Free · No sign-up needed to browse</p>
+    <h1>University courses,<br />open to everyone.</h1>
+    <p class="lede">
+      Real lecture videos, notes and problem sets from MIT, Harvard, Yale and other
+      schools. Search the list, pick a subject, and start learning today.
+    </p>
+    <form class="search-row" role="search" onsubmit="return false;">
+      <label class="visually-hidden" for="search">Search courses</label>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 4.9 12 7 7 0 0 0-4.9-12Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm5.3 11.3 4.4 4.4-1.4 1.4-4.4-4.4z"/></svg>
+        <input id="search" type="search" placeholder="Try “algorithms”, “physics”, “economics”…" autocomplete="off" />
+        <kbd>/</kbd>
+      </div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="wrap" id="courses">
+    <div class="filters" role="group" aria-label="Filters">
+      <div class="chips" id="topics"></div>
+      <div class="filters-right">
+        <label class="select-wrap">
+          <span class="visually-hidden">University</span>
+          <select id="provider"></select>
+        </label>
+        <button class="ghost-btn" id="saved-toggle" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1Zm1 2v13.1l5-3 5 3V5H7Z"/></svg>
+          Saved <span class="badge" id="saved-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="result-line" id="result-line"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h2>No courses match that.</h2>
+      <p>Try a broader word, or clear the filters.</p>
+      <button class="primary-btn" type="button" id="clear-all">Clear all filters</button>
+    </div>
+  </section>
+
+  <section class="wrap platforms" id="platforms">
+    <h2>Where the courses live</h2>
+    <p class="section-lede">All of these are free to browse. Some offer optional paid certificates.</p>
+    <ul class="platform-list">
+      <li>
+        <a href="https://ocw.mit.edu/" target="_blank" rel="noopener">
+          <span class="platform-name">MIT OpenCourseWare</span>
+          <span class="platform-desc">2,500+ MIT courses with videos, notes and exams. No account needed.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.edx.org/school/mitx" target="_blank" rel="noopener">
+          <span class="platform-name">MITx on edX</span>
+          <span class="platform-desc">Structured MIT courses with exercises. Free to audit.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">
+          <span class="platform-name">Harvard CS50</span>
+          <span class="platform-desc">Harvard's famous introduction to computer science, free online.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://oyc.yale.edu/" target="_blank" rel="noopener">
+          <span class="platform-name">Open Yale Courses</span>
+          <span class="platform-desc">Full Yale lecture courses with audio, video and transcripts.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://online.stanford.edu/free-courses" target="_blank" rel="noopener">
+          <span class="platform-name">Stanford Online</span>
+          <span class="platform-desc">Free Stanford talks and courses, plus paid programs.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://openstax.org/subjects" target="_blank" rel="noopener">
+          <span class="platform-name">OpenStax</span>
+          <span class="platform-desc">Free peer-reviewed textbooks from Rice University.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>OpenCourse Hub is a course index. All course content and rights belong to the universities that publish it.</p>
+    <p class="footer-links">
+      <a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OCW</a>
+      <a href="https://oyc.yale.edu/" target="_blank" rel="noopener">Yale</a>
+      <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">Harvard CS50</a>
+    </p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
