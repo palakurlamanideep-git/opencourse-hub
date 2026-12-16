@@ -12,7 +12,7 @@
   const savedToggle = document.getElementById("saved-toggle");
   const savedCount = document.getElementById("saved-count");
 
-  const state = { query: "", topic: "All", provider: "All universities", savedOnly: false };
+  const state = { query: "", topic: "All", provider: "All sources", savedOnly: false };
 
   const saved = new Set(loadSaved());
 
@@ -53,7 +53,7 @@
       topicBox.appendChild(btn);
     });
 
-    const providers = ["All universities", ...new Set(COURSES.map((c) => c.provider))];
+    const providers = ["All sources", ...new Set(COURSES.map((c) => c.provider))];
     providers.forEach((provider) => {
       const opt = document.createElement("option");
       opt.value = provider;
@@ -68,7 +68,7 @@
 
   function matches(course) {
     if (state.topic !== "All" && course.topic !== state.topic) return false;
-    if (state.provider !== "All universities" && course.provider !== state.provider) return false;
+    if (state.provider !== "All sources" && course.provider !== state.provider) return false;
     if (state.savedOnly && !saved.has(course.url)) return false;
     const q = state.query.trim().toLowerCase();
     if (!q) return true;
@@ -144,7 +144,7 @@
 
     const total = COURSES.length;
     stats.innerHTML =
-      `<b>${total}</b> free courses · <b>${new Set(COURSES.map((c) => c.provider)).size}</b> universities · <b>${new Set(COURSES.map((c) => c.topic)).size}</b> subjects`;
+      `<b>${total}</b> free courses · <b>${new Set(COURSES.map((c) => c.provider)).size}</b> sources · <b>${new Set(COURSES.map((c) => c.topic)).size}</b> subjects`;
   }
 
   function updateSavedUI() {
@@ -155,10 +155,10 @@
   function clearAll() {
     state.query = "";
     state.topic = "All";
-    state.provider = "All universities";
+    state.provider = "All sources";
     state.savedOnly = false;
     searchInput.value = "";
-    providerSelect.value = "All universities";
+    providerSelect.value = "All sources";
     topicBox.querySelectorAll(".chip").forEach((c) => {
       c.setAttribute("aria-pressed", String(c.textContent === "All"));
     });
